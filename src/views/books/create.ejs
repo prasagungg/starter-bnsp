@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Add Book | Starter BNSP</title>
+    <%- include('../partials/head') %>
+</head>
+<body class="bg-muted/30">
+    <%- include('../partials/nav') %>
+
+    <main class="max-w-3xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+        <div class="space-y-6">
+            <div class="flex items-center space-x-2">
+                <a href="/books" class="text-sm text-muted-foreground hover:text-foreground">Books</a>
+                <span class="text-muted-foreground">/</span>
+                <span class="text-sm font-medium">Add New Book</span>
+            </div>
+
+            <div class="rounded-xl border bg-card text-card-foreground shadow-sm">
+                <div class="p-6">
+                    <h1 class="text-2xl font-bold mb-6">Book Details</h1>
+                    <form action="/books/create" method="POST" enctype="multipart/form-data" class="space-y-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium" for="title">Book Title</label>
+                            <input class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" id="title" name="title" required type="text" placeholder="The Great Gatsby">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium" for="desc">Description</label>
+                            <textarea class="flex min-h-[120px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" id="desc" name="desc" required placeholder="Enter book description..."></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium" for="image">Book Image (Upload)</label>
+                                <input class="flex w-full cursor-pointer rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" id="image" name="image" type="file" accept="image/*">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium" for="stock">Current Stock</label>
+                                <input class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" id="stock" name="stock" required type="number" min="0" value="0">
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex items-center space-x-2">
+                            <button class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+                                Save Book
+                            </button>
+                            <a href="/books" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                    <p class="text-xs text-muted-foreground mt-4 italic">* Book code will be generated automatically after saving.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

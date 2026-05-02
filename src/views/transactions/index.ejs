@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Transactions | Starter BNSP</title>
+    <%- include('../partials/head') %>
+</head>
+<body class="bg-muted/30">
+    <%- include('../partials/nav') %>
+
+    <main class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+        <div class="space-y-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-3xl font-bold tracking-tight text-foreground">Transactions</h1>
+                <a href="/transactions/borrow" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
+                    New Borrowing
+                </a>
+            </div>
+
+            <div class="rounded-md border bg-card text-card-foreground shadow overflow-hidden">
+                <table class="w-full text-sm">
+                    <thead class="bg-muted/50 border-b">
+                        <tr>
+                            <th class="h-12 px-4 text-left align-middle font-medium">Member</th>
+                            <th class="h-12 px-4 text-left align-middle font-medium">Book</th>
+                            <th class="h-12 px-4 text-left align-middle font-medium">Borrow Date</th>
+                            <th class="h-12 px-4 text-left align-middle font-medium">Deadline</th>
+                            <th class="h-12 px-4 text-left align-middle font-medium">Status</th>
+                            <th class="h-12 px-4 text-right align-middle font-medium">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        <% transactions.forEach(t => { %>
+                            <tr>
+                                <td class="p-4 align-middle">
+                                    <div class="font-medium"><%= t.member ? t.member.name : 'Unknown Member' %></div>
+                                    <div class="text-xs text-muted-foreground"><%= t.member ? t.member.member_code : '-' %></div>
+                                </td>
+                                <td class="p-4 align-middle"><%= t.book ? t.book.title : 'Unknown Book' %></td>
+                                <td class="p-4 align-middle"><%= new Date(t.borrow_date).toLocaleDateString() %></td>
+                                <td class="p-4 align-middle"><%= new Date(t.return_deadline).toLocaleDateString() %></td>
+                                <td class="p-4 align-middle">
+                                    <% if (t.status === 'borrowed') { %>
+                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-yellow-100 text-yellow-800 uppercase">Borrowed</span>
+                                    <% } else { %>
+                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-green-100 text-green-800 uppercase">Returned</span>
+                                    <% } %>
+                                </td>
+                                <td class="p-4 align-middle text-right">
+                                    <% if (t.status === 'borrowed') { %>
+                                        <a href="/transactions/return/<%= t.id %>" class="text-sm font-medium text-primary hover:underline" onclick="return confirm('Confirm book return?')">Return Book</a>
+                                    <% } else { %>
+                                        <span class="text-xs text-muted-foreground">Returned on <%= new Date(t.return_actual_date).toLocaleDateString() %></span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+                <% if (transactions.length === 0) { %>
+                    <div class="p-10 text-center text-muted-foreground italic">No transactions yet.</div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

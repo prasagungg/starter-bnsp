@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Edit Member | Starter BNSP</title>
+    <%- include('../partials/head') %>
+</head>
+<body class="bg-muted/30">
+    <%- include('../partials/nav') %>
+
+    <main class="max-w-2xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+        <div class="space-y-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-3xl font-bold tracking-tight">Edit Member</h1>
+                <span class="bg-muted px-3 py-1 rounded font-mono font-bold text-sm"><%= member.member_code %></span>
+            </div>
+            
+            <div class="rounded-xl border bg-card shadow-sm p-6">
+                <form action="/members/edit/<%= member.id %>" method="POST" class="space-y-4">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium" for="name">Full Name</label>
+                        <input class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" id="name" name="name" value="<%= member.name %>" required type="text">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium" for="phone">Phone Number</label>
+                        <input class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" id="phone" name="phone" value="<%= member.phone %>" type="text">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium" for="address">Address</label>
+                        <textarea class="flex min-h-[100px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" id="address" name="address"><%= member.address %></textarea>
+                    </div>
+
+                    <div class="pt-4 flex items-center space-x-2">
+                        <button class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+                            Update Member
+                        </button>
+                        <a href="/members" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-input bg-background hover:bg-accent h-10 px-4 py-2">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

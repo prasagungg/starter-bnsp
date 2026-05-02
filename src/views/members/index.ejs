@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Members | Starter BNSP</title>
+    <%- include('../partials/head') %>
+</head>
+<body class="bg-muted/30">
+    <%- include('../partials/nav') %>
+
+    <main class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+        <div class="space-y-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-3xl font-bold tracking-tight text-foreground">Member Management</h1>
+                <a href="/members/create" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
+                    Add New Member
+                </a>
+            </div>
+
+            <div class="rounded-md border bg-card text-card-foreground shadow overflow-hidden">
+                <table class="w-full text-sm">
+                    <thead class="bg-muted/50 border-b">
+                        <tr>
+                            <th class="h-12 px-4 text-left align-middle font-medium w-[120px]">Code</th>
+                            <th class="h-12 px-4 text-left align-middle font-medium">Name</th>
+                            <th class="h-12 px-4 text-left align-middle font-medium">Phone</th>
+                            <th class="h-12 px-4 text-left align-middle font-medium">Address</th>
+                            <th class="h-12 px-4 text-right align-middle font-medium">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        <% members.forEach(m => { %>
+                            <tr>
+                                <td class="p-4 align-middle font-mono font-bold"><%= m.member_code %></td>
+                                <td class="p-4 align-middle font-medium"><%= m.name %></td>
+                                <td class="p-4 align-middle"><%= m.phone || '-' %></td>
+                                <td class="p-4 align-middle text-muted-foreground line-clamp-1"><%= m.address || '-' %></td>
+                                <td class="p-4 align-middle text-right space-x-2">
+                                    <a href="/members/edit/<%= m.id %>" class="text-sm font-medium text-primary hover:underline">Edit</a>
+                                    <a href="/members/delete/<%= m.id %>" class="text-sm font-medium text-destructive hover:underline" onclick="return confirm('Delete this member?')">Delete</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+                <% if (members.length === 0) { %>
+                    <div class="p-10 text-center text-muted-foreground italic">No members found.</div>
+                <% } %>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex items-center justify-between py-4">
+                <div class="text-sm text-muted-foreground">
+                    Page <%= currentPage %> of <%= totalPages %>
+                </div>
+                <div class="flex space-x-2">
+                    <% if (currentPage > 1) { %>
+                        <a href="/members?page=<%= currentPage - 1 %>" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-input bg-background hover:bg-accent h-9 px-4 py-2">Previous</a>
+                    <% } %>
+                    <% if (currentPage < totalPages) { %>
+                        <a href="/members?page=<%= currentPage + 1 %>" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-input bg-background hover:bg-accent h-9 px-4 py-2">Next</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

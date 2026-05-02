@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Books | Starter BNSP</title>
+    <%- include('../partials/head') %>
+</head>
+<body class="bg-muted/30">
+    <%- include('../partials/nav') %>
+
+    <main class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+        <div class="space-y-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-3xl font-bold tracking-tight text-foreground">Book Collection</h1>
+                <% if (user.role === 'admin' || user.role === 'petugas') { %>
+                    <a href="/books/create" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
+                        Add New Book
+                    </a>
+                <% } %>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <% books.forEach(book => { %>
+                    <div class="rounded-xl border bg-card text-card-foreground shadow-sm overflow-hidden flex flex-col">
+                        <div class="aspect-[4/3] bg-muted relative">
+                            <% if (book.image) { %>
+                                <img src="<%= book.image %>" alt="<%= book.title %>" class="object-cover w-full h-full">
+                            <% } else { %>
+                                <div class="flex items-center justify-center h-full text-muted-foreground">No Image</div>
+                            <% } %>
+                            <div class="absolute top-2 right-2 bg-background/80 backdrop-blur-sm px-2 py-1 rounded text-xs font-mono font-bold">
+                                <%= book.code %>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="text-xl font-bold mb-2"><%= book.title %></h3>
+                            <p class="text-sm text-muted-foreground line-clamp-3 mb-4 flex-1">
+                                <%= book.desc %>
+                            </p>
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t">
+                                <span class="text-sm font-medium">Stock: <span class="<%= book.stock > 0 ? 'text-green-600' : 'text-destructive' %>"><%= book.stock %></span></span>
+                                <% if (user.role === 'admin' || user.role === 'petugas') { %>
+                                    <div class="flex space-x-2">
+                                        <a href="/books/edit/<%= book.id %>" class="text-sm font-medium text-primary hover:underline">Edit</a>
+                                        <a href="/books/delete/<%= book.id %>" class="text-sm font-medium text-destructive hover:underline" onclick="return confirm('Delete this book?')">Delete</a>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex items-center justify-between py-10">
+                <div class="text-sm text-muted-foreground">
+                    Showing page <%= currentPage %> of <%= totalPages %>
+                </div>
+                <div class="flex space-x-2">
+                    <% if (currentPage > 1) { %>
+                        <a href="/books?page=<%= currentPage - 1 %>" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2">
+                            Previous
+                        </a>
+                    <% } %>
+                    
+                    <% if (currentPage < totalPages) { %>
+                        <a href="/books?page=<%= currentPage + 1 %>" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2">
+                            Next
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+            
+            <% if (books.length === 0) { %>
+                <div class="text-center py-20 bg-card rounded-xl border border-dashed">
+                    <p class="text-muted-foreground">No books found in the collection.</p>
+                </div>
+            <% } %>
+        </div>
+    </main>
+</body>
+</html>

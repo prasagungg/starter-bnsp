@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>New Borrowing | Starter BNSP</title>
+    <%- include('../partials/head') %>
+</head>
+<body class="bg-muted/30">
+    <%- include('../partials/nav') %>
+
+    <main class="max-w-2xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+        <div class="space-y-6">
+            <h1 class="text-3xl font-bold tracking-tight">Record Borrowing</h1>
+            
+            <div class="rounded-xl border bg-card shadow-sm p-6">
+                <form action="/transactions/borrow" method="POST" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium" for="memberId">Select Member (Anggota)</label>
+                        <select class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" id="memberId" name="memberId" required>
+                            <option value="">-- Choose Member --</option>
+                            <% members.forEach(m => { %>
+                                <option value="<%= m.id %>"><%= m.name %> (<%= m.member_code %>)</option>
+                            <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium" for="bookId">Select Book</label>
+                        <select class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" id="bookId" name="bookId" required>
+                            <option value="">-- Choose Book --</option>
+                            <% books.forEach(b => { %>
+                                <% if (b.stock > 0) { %>
+                                    <option value="<%= b.id %>"><%= b.title %> (Stock: <%= b.stock %>)</option>
+                                <% } %>
+                            <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium" for="return_deadline">Return Deadline</label>
+                        <input class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" id="return_deadline" name="return_deadline" required type="date">
+                    </div>
+
+                    <div class="pt-4 flex items-center space-x-2">
+                        <button class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+                            Confirm Borrowing
+                        </button>
+                        <a href="/transactions" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
